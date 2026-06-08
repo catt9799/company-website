@@ -1,0 +1,620 @@
+<!DOCTYPE html><html class="light" lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>塑成三维 | Industrial Modern</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Load Geist font (fallback to monospace/sans for missing generic standard) -->
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-400-normal.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-500-normal.woff2') format('woff2');
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Geist';
+            src: url('https://cdn.jsdelivr.net/fontsource/fonts/geist-sans@latest/latin-700-normal.woff2') format('woff2');
+            font-weight: 700;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f1edec",
+                    "on-secondary-container": "#646464",
+                    "outline-variant": "#E6E9EF", /* Industrial Gray override per spec */
+                    "surface-bright": "#fdf8f8",
+                    "on-tertiary-fixed-variant": "#43474c",
+                    "outline": "#747878",
+                    "tertiary": "#000000",
+                    "on-primary-fixed": "#1c1b1b",
+                    "secondary-container": "#e4e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#808489",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-primary-fixed-variant": "#474746",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1b1b",
+                    "background": "#ffffff",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-high": "#ebe7e6",
+                    "secondary-fixed-dim": "#c8c6c6",
+                    "surface": "#ffffff",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#474747",
+                    "on-tertiary-fixed": "#181c20",
+                    "surface-dim": "#ddd9d8",
+                    "primary-fixed": "#e5e2e1",
+                    "secondary-fixed": "#e4e2e2",
+                    "surface-container-highest": "#e5e2e1",
+                    "tertiary-container": "#181c20",
+                    "surface-tint": "#5f5e5e",
+                    "secondary": "#5e5e5e",
+                    "on-primary-container": "#858383",
+                    "inverse-on-surface": "#f4f0ef",
+                    "primary": "#1A1A1A", /* Machine Black */
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "tertiary-fixed": "#dfe3e9",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "surface-container-low": "#E6E9EF", /* Technical Blue background */
+                    "on-primary": "#ffffff",
+                    "primary-container": "#1c1b1b",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px", /* Sharp corners */
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "0px"
+            },
+            "spacing": {
+                    "margin": "48px",
+                    "border-width": "1px",
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-md": [
+                            "Inter", "sans-serif"
+                    ],
+                    "label-sm": [
+                            "Geist", "monospace"
+                    ],
+                    "display-lg": [
+                            "Libre Caslon Text", "serif"
+                    ],
+                    "body-lg": [
+                            "Inter", "sans-serif"
+                    ],
+                    "label-md": [
+                            "Geist", "monospace"
+                    ],
+                    "headline-lg-mobile": [
+                            "Libre Caslon Text", "serif"
+                    ],
+                    "headline-lg": [
+                            "Libre Caslon Text", "serif"
+                    ]
+            },
+            "fontSize": {
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-sm": [
+                            "10px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "64px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-md": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "40px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+          },
+        }
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased border-x border-outline-variant max-w-container-max mx-auto min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-background text-primary dark:text-on-background w-full top-0 sticky z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center h-16 px-gutter w-full max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg md:font-headline-lg font-bold tracking-tighter text-primary dark:text-on-background">
+                塑成三维
+            </div>
+<div class="hidden md:flex space-x-8 items-center h-full">
+<a class="h-full flex items-center px-2 font-label-md text-label-md text-primary dark:text-on-background border-b border-primary dark:border-on-background pb-1 opacity-80 transition-opacity duration-150" href="#">产品系列</a>
+<a class="h-full flex items-center px-2 font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">制造工艺</a>
+<a class="h-full flex items-center px-2 font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">制造材料</a>
+<a class="h-full flex items-center px-2 font-label-md text-label-md text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">关于我们</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="hidden md:flex items-center justify-center border border-primary bg-primary text-on-primary px-6 py-2 font-label-md text-label-md hover:bg-surface hover:text-primary transition-colors">
+                    详情</button>
+<button class="md:hidden flex items-center justify-center p-2 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col w-full">
+<!-- Hero Section -->
+<section class="border-b border-outline-variant py-24 px-gutter md:px-margin relative overflow-hidden bg-surface-container-low">
+<!-- Background Grid overlay -->
+<div class="absolute inset-0 pointer-events-none" style="background-image: linear-gradient(to right, #E6E9EF 1px, transparent 1px), linear-gradient(to bottom, #E6E9EF 1px, transparent 1px); background-size: 24px 24px; opacity: 0.5;"></div>
+<div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
+<div class="mb-6 border border-outline-variant bg-surface px-4 py-1 inline-flex items-center space-x-2 shadow-sm">
+<span class="w-2 h-2 bg-primary"></span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-primary">[SYS_STATUS: ONLINE]</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-8 tracking-tighter">
+                    用3D设计打造未来
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                    创新的3D打印设计，将功能性与美学完美融合。从概念到创作，逐层赋予创意生命。
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+<button class="w-full sm:w-auto border border-primary bg-primary text-on-primary px-8 py-4 font-label-md text-label-md hover:bg-surface hover:text-primary transition-all duration-300 flex items-center justify-center group">
+                        主页详情<span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto border border-outline-variant bg-transparent text-primary px-8 py-4 font-label-md text-label-md hover:border-primary transition-all duration-300">
+                        产品类目</button>
+</div>
+</div>
+</section>
+<!-- Portfolio Bento Grid Section -->
+<section class="py-12 px-gutter md:px-margin">
+<div class="flex items-center justify-between mb-8 border-b border-outline-variant pb-4">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary">精选作品</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">[REF: PORTFOLIO_V2]</span>
+</div>
+<!-- Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Feature Item -->
+<article class="md:col-span-8 border border-outline-variant group hover:border-primary transition-colors flex flex-col h-[500px] relative bg-surface">
+<div class="absolute top-0 left-0 w-full h-full p-4 pointer-events-none z-10 flex justify-between items-start">
+<span class="bg-surface border border-outline-variant px-2 py-1 font-label-sm text-label-sm text-primary">[ITEM_01]</span>
+<button class="bg-primary text-on-primary w-8 h-8 flex items-center justify-center pointer-events-auto opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<div class="flex-grow w-full h-full relative overflow-hidden bg-surface-container-low">
+<img alt="Rabbit Accessories" class="absolute inset-0 w-full h-full object-cover filter transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqmvJM8zI1upaCAcqE91uKigpMZvffs5EKEmwjKJe4CV8nCTLs9twNrsZXppypryZmIyukodXSGhnIyXgoa6-xDDCqveQ--GNUCwaOIDV4Ja3qxpOf5z6RtAUU6_G8dGdVNtjMWB8wOgJMIgFDlql5YYtLbXrzTFxNUj1Twh-7ARypRHbjhSlwkGiTn6QCyWXT5RsSJXvy_r-K_3pXxdQG1lu0b2Ejczc1eGY-HSlLTVPBlcjfGnuofNOzdDRb5aybwvljIfwGsBI">
+</div>
+<div class="border-t border-outline-variant p-4 bg-surface flex justify-between items-end">
+<div>
+<h3 class="font-body-lg text-body-lg font-bold text-primary mb-1">文创潮玩</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">MATERIAL: NYLON PA12 / PROCESS: SLS</p>
+</div>
+<span class="font-label-md text-label-md text-primary">2026.06.08</span>
+</div>
+</article>
+<!-- Smaller Stacked Items -->
+<div class="md:col-span-4 flex flex-col gap-gutter h-full">
+<article class="flex-1 border border-outline-variant group hover:border-primary transition-colors flex flex-col relative bg-surface h-[238px]">
+<div class="absolute top-0 left-0 w-full p-4 pointer-events-none z-10 flex justify-between items-start">
+<span class="bg-surface border border-outline-variant px-2 py-1 font-label-sm text-label-sm text-primary">[ITEM_02]</span>
+</div>
+<div class="flex-grow w-full relative overflow-hidden bg-surface-container-low" data-alt="A macro shot of a complex 3D printed mechanical gear assembly. The object is rendered in a stark, monochromatic industrial gray, sitting on a pristine white grid surface. High contrast, clinical studio lighting highlights the precise ridges, tolerances, and layered texture of the print. The overall aesthetic is highly technical, blueprint-like, and meticulously engineered, perfectly matching the modern brutalist design language."><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCADzkDdQJ0wDAJMyITjPqO6RkK7Q_-l2305q4KRElxepYpI23fQhNteRlvD5ARgb9puuVExEbgQuKIsTl_pcpSr_TWk-VL48rFX_mpD5sOjA-JiDAbPHcOL18iVkIl6LMK-fIuCMHEHevVO7V4OmsCLGig9dLcp-MUA_DF3W47pcAj7TATsbI84ZdLIJjJjGbnwTZmzgfdF293LopxyuQWPjzpGno5YSeBrObRb4ApbLi9R5PB1sXsUljNAiktlGK1TnEI4AOYfzc" alt="3D printed geometric vase" class="absolute inset-0 w-full h-full object-cover filter transition-all duration-700"></div>
+<div class="border-t border-outline-variant p-3 bg-surface">
+<h3 class="font-body-md text-body-md font-bold text-primary">家居日用</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">TOLERANCE: 0.05MM</p>
+</div>
+</article>
+<article class="flex-1 border border-outline-variant group hover:border-primary transition-colors flex flex-col relative bg-surface h-[238px]">
+<div class="absolute top-0 left-0 w-full p-4 pointer-events-none z-10 flex justify-between items-start">
+<span class="bg-surface border border-outline-variant px-2 py-1 font-label-sm text-label-sm text-primary">[ITEM_03]</span>
+</div>
+<div class="flex-grow w-full relative overflow-hidden bg-surface-container-low" data-alt="A sleek, architectural concept model of a futuristic pavilion, 3D printed in matte white resin. The model sits isolated on a stark black background. Harsh, directional spotlighting casts sharp, dramatic shadows that emphasize the aggressive geometric angles and structural lattice work. The image conveys cold, intellectual elegance and systematic order, fitting a high-end industrial blueprint aesthetic."><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa3Qfn-JTZWulcFP16QTAYYv4kOPo5MBkq8y6E_L795mzfRjbWTMqQBU3__ozs7LPWKITNPwb660uPYiZ05k7FyVIzv05GMcCXGYtLZZS9uH05h7acWrXwig6KBbwQwF9YqdckjEIVJeOSOsyD1BGziSuK6CUPOJdUmMUMNBdBQOdRMt3Qi8vvT7W4jSXk95PvDnAi-A8ktJJ8hGJO9MOfUb1NW1Ca4A1kb5cKbiSAJUGxc3wBgvrjXMmAY8NzWOuVcJ5hpxJaxRQ" alt="3D printed mechanical components" class="absolute inset-0 w-full h-full object-cover filter transition-all duration-700"></div>
+<div class="border-t border-outline-variant p-3 bg-surface">
+<h3 class="font-body-md text-body-md font-bold text-primary">工业制造</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">SCALE: 1:100</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container-lowest text-on-surface-variant dark:text-on-surface w-full bottom-0 border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-8 w-full max-w-container-max mx-auto gap-4 md:gap-0">
+<div class="font-label-md text-label-md font-black text-primary">
+                © 2024 塑成三维 (SHU CHENG 3D). ALL RIGHTS RESERVED. [BUILD: v4.1.0]
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">LEGAL</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">IP POLICY</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">API ACCESS</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors" href="#">HARDWARE STATUS</a>
+</div>
+</div>
+</footer>
+
+
+
+
+</body></html>
+<!DOCTYPE html><html class="light" lang="zh-CN" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>About 塑成三维 - Professional 3D Printing Solutions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Libre+Caslon+Text&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f1edec",
+                    "on-secondary-container": "#646464",
+                    "outline-variant": "#c4c7c7",
+                    "surface-bright": "#fdf8f8",
+                    "on-tertiary-fixed-variant": "#43474c",
+                    "outline": "#747878",
+                    "tertiary": "#000000",
+                    "on-primary-fixed": "#1c1b1b",
+                    "secondary-container": "#e4e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#808489",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-primary-fixed-variant": "#474746",
+                    "inverse-surface": "#313030",
+                    "on-error-container": "#93000a",
+                    "on-background": "#1c1b1b",
+                    "background": "#fdf8f8",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container-high": "#ebe7e6",
+                    "secondary-fixed-dim": "#c8c6c6",
+                    "surface": "#fdf8f8",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#444748",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#474747",
+                    "on-tertiary-fixed": "#181c20",
+                    "surface-dim": "#ddd9d8",
+                    "primary-fixed": "#e5e2e1",
+                    "secondary-fixed": "#e4e2e2",
+                    "surface-container-highest": "#e5e2e1",
+                    "tertiary-container": "#181c20",
+                    "surface-tint": "#5f5e5e",
+                    "secondary": "#5e5e5e",
+                    "on-primary-container": "#858383",
+                    "inverse-on-surface": "#f4f0ef",
+                    "primary": "#000000",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "tertiary-fixed": "#dfe3e9",
+                    "tertiary-fixed-dim": "#c3c7cc",
+                    "surface-container-low": "#f7f3f2",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#1c1b1b",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin": "48px",
+                    "border-width": "1px",
+                    "container-max": "1440px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-sm": ["Geist"],
+                    "display-lg": ["Libre Caslon Text"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Geist"],
+                    "headline-lg-mobile": ["Libre Caslon Text"],
+                    "headline-lg": ["Libre Caslon Text"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["10px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        /* Minimal custom CSS to supplement Tailwind config for specific grid/pattern needs */
+        .grid-bg {
+            background-size: 24px 24px;
+            background-image:
+                linear-gradient(to right, #E6E9EF 1px, transparent 1px),
+                linear-gradient(to bottom, #E6E9EF 1px, transparent 1px);
+        }
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col relative">
+<!-- Subtle Grid Overlay reflecting Industrial Modern blueprint style -->
+<div class="fixed inset-0 grid-bg opacity-40 pointer-events-none z-[-1]"></div>
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="flex justify-between items-center h-16 px-gutter w-full max-w-container-max mx-auto">
+<!-- Brand -->
+<a class="font-headline-lg text-headline-lg font-bold tracking-tighter text-primary dark:text-on-background uppercase hidden md:block" href="#">
+                塑成三维
+            </a>
+<a class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tighter text-primary dark:text-on-background uppercase md:hidden" href="#">
+                塑成三维
+            </a>
+<!-- Navigation Links -->
+<nav class="hidden md:flex space-x-8 h-full items-center">
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors font-label-md text-label-md h-full flex items-center px-2" href="#">产品系列</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors font-label-md text-label-md h-full flex items-center px-2" href="#">制造工艺</a>
+<a class="text-primary dark:text-on-background border-b border-primary dark:border-on-background font-label-md text-label-md h-full flex items-center px-2 opacity-80 transition-opacity duration-150" href="#">制造材料</a>
+<a class="text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors font-label-md text-label-md h-full flex items-center px-2" href="#">关于我们</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<a class="hidden md:inline-flex bg-primary text-on-primary font-label-md text-label-md px-6 py-2 rounded-none border border-primary hover:bg-surface hover:text-primary transition-colors uppercase items-center justify-center" href="#">详情</a>
+<button class="md:hidden text-on-surface-variant hover:text-primary p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-margin grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Blueprint Anchor: Introduction Section -->
+<section class="col-span-4 md:col-span-12 border-t border-outline-variant pt-8 mb-24 relative">
+<div class="absolute top-0 right-0 font-label-sm text-label-sm text-outline-variant mt-2">[REF: SEC_INTRO.01]</div>
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter items-start">
+<div class="col-span-4 md:col-span-5 flex flex-col gap-6">
+<h1 class="font-display-lg text-display-lg text-primary uppercase leading-tight md:hidden">
+                        专业3D打印<br>解决方案<br>提供商
+                    </h1>
+<h1 class="font-display-lg text-display-lg text-primary uppercase leading-tight hidden md:block">
+                        专业3D打印<br>解决方案提供商
+                    </h1>
+<div class="h-px bg-outline-variant w-full my-4"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        塑成三维（SHU CHENG 3D）致力于为不同行业客户提供从原型验证到最终产品的小批量制造的综合性3D打印服务。
+                    </p>
+<div class="mt-8 flex gap-4">
+<div class="bg-surface-container border border-outline-variant px-4 py-2 font-label-md text-label-md uppercase text-primary">
+                            EST. 2018
+                        </div>
+<div class="bg-surface-container border border-outline-variant px-4 py-2 font-label-md text-label-md uppercase text-primary">
+                            SHENZHEN, CN
+                        </div>
+</div>
+</div>
+
+</div>
+</section>
+<!-- Technical Capabilities (Core Advantages) Bento Grid -->
+<section class="col-span-4 md:col-span-12 border-t border-outline-variant pt-8 mb-24 relative">
+<div class="flex justify-between items-end mb-12">
+<h2 class="font-headline-lg text-headline-lg text-primary hidden md:block">核心优势</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary md:hidden">核心优势</h2>
+<span class="font-label-sm text-label-sm text-outline-variant">[REF: SEC_ADV.02]</span>
+</div>
+<div class="grid grid-cols-4 md:grid-cols-12 gap-unit bg-outline-variant p-px">
+<!-- Advantage 1: Technical Team -->
+<div class="col-span-4 md:col-span-6 bg-surface p-8 relative border border-transparent hover:border-primary transition-colors group">
+<div class="absolute top-4 right-4 font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary">[ADV_01]</div>
+<span class="material-symbols-outlined text-4xl mb-6 text-on-surface-variant group-hover:text-primary transition-colors" data-icon="groups">groups</span>
+<h3 class="font-label-md text-label-md uppercase mb-4 tracking-widest border-b border-outline-variant pb-2">Technical Team</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        拥有丰富行业经验的技术团队，提供从设计优化到打印工艺选择的专业建议。
+                    </p>
+</div>
+<!-- Advantage 2: Diverse Processes -->
+<div class="col-span-4 md:col-span-6 bg-surface p-8 relative border border-transparent hover:border-primary transition-colors group">
+<div class="absolute top-4 right-4 font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary">[ADV_02]</div>
+<span class="material-symbols-outlined text-4xl mb-6 text-on-surface-variant group-hover:text-primary transition-colors" data-icon="precision_manufacturing">precision_manufacturing</span>
+<h3 class="font-label-md text-label-md uppercase mb-4 tracking-widest border-b border-outline-variant pb-2">Diverse Processes</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        涵盖SLA、SLS、FDM、SLM等多种主流3D打印工艺，满足不同精度和强度需求。
+                    </p>
+</div>
+<!-- Advantage 3: Material System -->
+<div class="col-span-4 md:col-span-8 bg-surface p-8 relative border border-transparent hover:border-primary transition-colors group flex flex-col md:flex-row gap-8 items-center">
+<div class="absolute top-4 right-4 font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary">[ADV_03]</div>
+<div class="flex-1">
+<span class="material-symbols-outlined text-4xl mb-6 text-on-surface-variant group-hover:text-primary transition-colors" data-icon="layers">layers</span>
+<h3 class="font-label-md text-label-md uppercase mb-4 tracking-widest border-b border-outline-variant pb-2">Material System</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            提供光敏树脂、尼龙粉末、工程塑料、金属粉末等丰富的材料选择，覆盖各行业应用场景。
+                        </p>
+</div>
+
+</div>
+<!-- Advantage 4: Quality Management -->
+<div class="col-span-4 md:col-span-4 bg-surface p-8 relative border border-transparent hover:border-primary transition-colors group">
+<div class="absolute top-4 right-4 font-label-sm text-label-sm text-on-surface-variant group-hover:text-primary">[ADV_04]</div>
+<span class="material-symbols-outlined text-4xl mb-6 text-on-surface-variant group-hover:text-primary transition-colors" data-icon="fact_check">fact_check</span>
+<h3 class="font-label-md text-label-md uppercase mb-4 tracking-widest border-b border-outline-variant pb-2">Quality Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        严格的质量检测流程，确保每一件交付产品的尺寸精度和物理性能。
+                    </p>
+</div>
+</div>
+</section>
+<!-- Service Scope (Asymmetric List) -->
+<section class="col-span-4 md:col-span-12 border-t border-outline-variant pt-8 mb-24 relative">
+<div class="absolute top-0 right-0 font-label-sm text-label-sm text-outline-variant mt-2">[REF: SEC_SRV.03]</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-12 hidden md:block">服务范围</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-12 md:hidden">服务范围</h2>
+<div class="grid grid-cols-4 md:grid-cols-12 gap-x-gutter gap-y-12">
+<!-- Service List -->
+<div class="col-span-4 md:col-span-6 flex flex-col gap-4 border-l border-outline-variant pl-6">
+<div class="flex items-start gap-4 group">
+<div class="font-label-sm text-label-sm text-on-surface-variant w-12 pt-1 group-hover:text-primary transition-colors">01 /</div>
+<div>
+<h4 class="font-label-md text-label-md uppercase mb-1">工业手板模型制作</h4>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full my-2"></div>
+<div class="flex items-start gap-4 group">
+<div class="font-label-sm text-label-sm text-on-surface-variant w-12 pt-1 group-hover:text-primary transition-colors">02 /</div>
+<div>
+<h4 class="font-label-md text-label-md uppercase mb-1">小批量零部件生产</h4>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full my-2"></div>
+<div class="flex items-start gap-4 group">
+<div class="font-label-sm text-label-sm text-on-surface-variant w-12 pt-1 group-hover:text-primary transition-colors">03 /</div>
+<div>
+<h4 class="font-label-md text-label-md uppercase mb-1">医疗器械原型验证</h4>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full my-2"></div>
+<div class="flex items-start gap-4 group">
+<div class="font-label-sm text-label-sm text-on-surface-variant w-12 pt-1 group-hover:text-primary transition-colors">04 /</div>
+<div>
+<h4 class="font-label-md text-label-md uppercase mb-1">文化创意产品定制</h4>
+</div>
+</div>
+<div class="h-px bg-outline-variant w-full my-2"></div>
+<div class="flex items-start gap-4 group">
+<div class="font-label-sm text-label-sm text-on-surface-variant w-12 pt-1 group-hover:text-primary transition-colors">05 /</div>
+<div>
+<h4 class="font-label-md text-label-md uppercase mb-1">汽车零部件试制</h4>
+</div>
+</div>
+</div>
+<!-- Abstract Visual -->
+<div class="col-span-4 md:col-span-5 md:col-start-8 h-64 md:h-full border border-outline-variant bg-surface relative flex items-center justify-center">
+<!-- Tech grid lines -->
+<div class="absolute inset-0 grid grid-cols-4 grid-rows-4 pointer-events-none">
+<div class="border-b border-r border-outline-variant opacity-20"></div>
+<div class="border-b border-r border-outline-variant opacity-20"></div>
+<div class="border-b border-r border-outline-variant opacity-20"></div>
+<div class="border-b border-outline-variant opacity-20"></div>
+<!-- ... more grid cells omitted for brevity, represented by css grid ... -->
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant text-center px-4 z-10 bg-surface">
+                        SERVICE_MATRIX_OVERVIEW<br><br>
+<span class="material-symbols-outlined text-4xl" data-icon="hub">hub</span>
+</span>
+</div>
+</div>
+</section>
+<!-- Mission & Vision -->
+<section class="col-span-4 md:col-span-12 border-t border-b border-outline-variant py-16 relative bg-surface-container">
+<div class="absolute top-2 left-2 font-label-sm text-label-sm text-outline-variant">[REF: SEC_MIS.04]</div>
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<div class="col-span-4 md:col-span-8 md:col-start-3 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-4xl mb-6 text-primary" data-icon="explore">explore</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6 hidden md:block">使命与愿景</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-6 md:hidden">使命与愿景</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                         加速数字制造转型，赋能创新设计落地。致力于成为值得信赖的工业级3D打印服务提供商。
+                     </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant dark:border-outline flat no shadows mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-8 w-full max-w-container-max mx-auto gap-8 md:gap-0">
+<div class="font-label-md text-label-md font-black uppercase text-on-surface-variant dark:text-on-surface">
+                © 2024 塑成三维 (SHU CHENG 3D). ALL RIGHTS RESERVED. [BUILD: v4.1.0]
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors uppercase" href="#">
+                    LEGAL
+                </a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors uppercase" href="#">
+                    IP POLICY
+                </a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors uppercase" href="#">
+                    API ACCESS
+                </a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-secondary-container hover:text-primary dark:hover:text-on-background transition-colors uppercase" href="#">
+                    HARDWARE STATUS
+                </a>
+</div>
+</div>
+</footer>
+
+
+
+
+
+
+</body></html>
